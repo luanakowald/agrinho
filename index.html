@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inovação e Sustentabilidade - Painel Agrinho</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="dashboard">
+        <header class="dash-header">
+            <div>
+                <h1>Painel Agrinho 2026</h1>
+                <p>Monitoramento de Culturas e Práticas Sustentáveis</p>
+            </div>
+            <div class="badge-sustentavel" role="status">Sustentabilidade Nota A</div>
+        </header>
+
+        <section class="metrics-grid" aria-label="Métricas Gerais">
+            <div class="card">
+                <h3>Total de Culturas</h3>
+                <p id="total-culturas">0</p>
+            </div>
+            <div class="card">
+                <h3>Consumo de Água (Média)</h3>
+                <p id="media-agua">0L/m²</p>
+            </div>
+            <div class="card animate-alert">
+                <h3>Alertas Ativos</h3>
+                <p id="total-alertas">0</p>
+            </div>
+        </section>
+
+        <section class="controls-section" aria-label="Controles e Cadastro">
+            <div class="card-form">
+                <h2>Cadastrar Nova Cultura</h2>
+                <form id="agrinho-form">
+                    <div class="form-group">
+                        <label for="nome-cultura">Nome da Cultura:</label>
+                        <input type="text" id="nome-cultura" placeholder="Ex: Milho, Soja..." required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="status-irrigacao">Sistema de Irrigação:</label>
+                        <select id="status-irrigacao" required>
+                            <option value="Gotejamento (Econômico)">Gotejamento (Econômico)</option>
+                            <option value="Aspersão (Comum)">Aspersão (Comum)</option>
+                            <option value="Manual">Manual</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="consumo-agua">Consumo de Água (L/m²):</label>
+                        <input type="number" id="consumo-agua" min="0" placeholder="Ex: 15" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Adicionar ao Painel</button>
+                </form>
+            </div>
+
+            <div class="card-filter">
+                <h2>Filtrar Resultados</h2>
+                <div class="form-group">
+                    <label for="busca-cultura">Buscar por nome:</label>
+                    <input type="text" id="busca-cultura" placeholder="Digite para filtrar...">
+                </div>
+            </div>
+        </section>
+
+        <section class="table-section" aria-label="Lista de Monitoramento">
+            <h2>Campos em Monitoramento</h2>
+            <div class="table-container">
+                <table id="tabela-culturas">
+                    <thead>
+                        <tr>
+                            <th>Cultura</th>
+                            <th>Irrigação</th>
+                            <th>Consumo de Água</th>
+                            <th>Status Ecológico</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-culturas-corpo">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
